@@ -32,14 +32,9 @@ function applyTheme(theme) {
     const isDark = theme === "dark";
     themeToggle.setAttribute("aria-pressed", String(isDark));
 
-    const icon = themeToggle.querySelector("[data-theme-icon]");
     const label = themeToggle.querySelector("[data-theme-label]");
     const nextTheme = isDark ? "light" : "dark";
     const toggleText = `Switch to ${nextTheme} mode`;
-
-    if (icon) {
-      icon.textContent = nextTheme === "dark" ? "🌙" : "🌞";
-    }
 
     if (label) {
       label.textContent = toggleText;
@@ -413,7 +408,7 @@ function renderSavedCommutes() {
   savedCommuteResults.replaceChildren();
 
   if (items.length === 0) {
-    renderMessage(savedCommuteResults, "No saved commute shortcuts yet. Save a stop or route to get started.");
+    renderMessage(savedCommuteResults, "No saved stops or routes.");
     return;
   }
 
@@ -423,12 +418,6 @@ function renderSavedCommutes() {
 
     const title = document.createElement("h3");
     title.textContent = item.label;
-
-    const meta = document.createElement("p");
-    meta.className = "saved-commute-meta";
-    meta.textContent = item.type === "stop"
-      ? "Quickly check arrivals for this stop"
-      : "Quickly rerun this route search";
 
     const actions = document.createElement("div");
     actions.className = "saved-commute-actions";
@@ -446,7 +435,7 @@ function renderSavedCommutes() {
     removeButton.addEventListener("click", () => removeSavedCommute(item.id));
 
     actions.append(loadButton, removeButton);
-    card.append(title, meta, actions);
+    card.append(title, actions);
     savedCommuteResults.append(card);
   });
 }
@@ -1165,7 +1154,7 @@ function renderStaticTimetable(routeEntry) {
 
   const note = document.createElement('p');
   note.className = 'timetable-note';
-  note.textContent = 'Scheduled times from the static GTFS schedule. Pick a stop to see when each trip reaches it.';
+  note.textContent = 'Planned times, not live arrivals.';
   container.appendChild(note);
 
   // Service-day toggle (Weekday / Saturday / Sunday), defaulting to today.
@@ -1231,11 +1220,6 @@ async function renderLiveTimetable(routeId, shapeIdOverride = null) {
   caption.className = 'timetable__caption';
   caption.textContent = `Route ${routeData.name} upcoming departures`;
   container.appendChild(caption);
-
-  const note = document.createElement('p');
-  note.className = 'timetable-note';
-  note.textContent = 'Live scheduled departures from TheBus API. Pick a stop along the route to see its timetable.';
-  container.appendChild(note);
 
   const controls = document.createElement('div');
   controls.className = 'timetable-controls';
@@ -1441,7 +1425,7 @@ function addVehicleMarker(vehicle) {
   // Create custom icon based on route
   const busIcon = L.divIcon({
     className: 'custom-bus-icon',
-    html: `<div class="map-marker-bus"><span>🚌</span></div>`,
+    html: `<div class="map-marker-bus"><svg viewBox="0 0 64 64" width="20" height="20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 12H54a6 6 0 0 1 6 6V42H4V18a6 6 0 0 1 6-6ZM10 18V28H20V18ZM25 18V28H35V18ZM40 18V28H54V18Z"/><circle cx="18" cy="46" r="7"/><circle cx="46" cy="46" r="7"/></svg></div>`,
     iconSize: [36, 36],
     iconAnchor: [18, 18],
     popupAnchor: [0, -18]
@@ -1536,14 +1520,13 @@ async function loadStopsData() {
   }
 
   try {
-    showStopsMessage('Loading 3,831 bus stops...');
+    showStopsMessage('Loading stops...');
     const response = await fetch('stops.json');
     if (!response.ok) {
       throw new Error('Failed to load stops data');
     }
     stopsData = await response.json();
-    showStopsMessage(`Loaded ${stopsData.length} stops successfully!`);
-    setTimeout(() => hideStopsMessage(), 2000);
+    hideStopsMessage();
     return stopsData;
   } catch (error) {
     showStopsMessage('Error loading stops: ' + error.message, true);
@@ -2115,7 +2098,9 @@ function renderCard(container, template, data) {
       } else if (canceledStatus === -1) {
         value = "Restored (was canceled)";
       } else {
-        value = "Active";
+        // Running as normal: no status to report.
+        node.closest(".arrival-card__alert")?.remove();
+        return;
       }
     }
     if (key === "adherence" && value) {
@@ -2307,7 +2292,7 @@ async function fetchFromApi(path, params = {}) {
   const template = getProxyTemplate().trim();
   const viaProxy = path === '/vehicle/' && Boolean(template);
   if (path === '/vehicle/' && !viaProxy) {
-    throw new Error('Vehicle lookup requires a proxy you trust, because TheBus serves vehicle data without CORS headers. Deploy the bundled fab-proxy worker (see proxy/README.md) and enter its URL in Advanced API settings. Routes and arrivals work directly without a proxy.');
+    throw new Error('Vehicle lookup requires a proxy you trust. Deploy the bundled fab-proxy worker (see proxy/README.md) and enter its URL in Advanced API settings.');
   }
   const xmlRoot = { '/arrivals/': 'stopTimes', '/vehicle/': 'vehicles' }[path];
   if (viaProxy && !isValidProxyTemplate(template)) {

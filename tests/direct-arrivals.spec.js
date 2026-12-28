@@ -87,3 +87,21 @@ test('vehicle lookup without a proxy explains required setup without making a re
   await expect(page.locator('#vehicleResults')).toContainText('Vehicle lookup requires a proxy you trust');
   expect(requests).toHaveLength(0);
 });
+
+test('arrival status shows only for canceled or restored trips', async ({ page }) => {
+  const row = (canceled) => `<arrival><route>2</route><headsign>TEST</headsign><canceled>${canceled}</canceled></arrival>`;
+  await page.route('https://api.thebus.org/arrivals/**', route => route.fulfill({
+    contentType: 'application/xml',
+    headers: { 'access-control-allow-origin': '*' },
+    body: `<stopTimes><stop>1</stop>${row(0)}${row(1)}${row(-1)}</stopTimes>`
+  }));
+  await page.goto('/');
+  await page.fill('#apiKey', 'test-key-12345');
+  await page.fill('#stopNumber', '1');
+  await page.click('#arrivalsForm button[type="submit"]');
+  const cards = page.locator('#arrivalsResults .arrival-card');
+  await expect(cards).toHaveCount(3);
+  await expect(cards.nth(0)).not.toContainText('Status');
+  await expect(cards.nth(1)).toContainText('Canceled');
+  await expect(cards.nth(2)).toContainText('Restored');
+});

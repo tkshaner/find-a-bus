@@ -143,7 +143,6 @@ tests/
 - ✅ Hero section display
 - ✅ External library loading (Leaflet, MarkerCluster)
 - ✅ All main sections present
-- ✅ Usage tips section
 - ✅ Semantic HTML structure
 - ✅ Meta tags (viewport, charset, lang)
 - ✅ Responsive design (mobile, tablet)
@@ -153,7 +152,7 @@ tests/
 **Total Tests:** 19
 
 #### 7. Theme Toggle (`theme-toggle.spec.js`)
-- ✅ Theme toggle label/icon updates
+- ✅ Theme toggle label updates
 - ✅ Theme attribute updates on document root
 
 **Total Tests:** 1
