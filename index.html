@@ -23,7 +23,7 @@
         }
       })();
     </script>
-    <link rel="stylesheet" href="styles.css?v=dive-2" />
+    <link rel="stylesheet" href="styles.css?v=dive-3" />
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
       integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
@@ -39,56 +39,26 @@
     <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
   </head>
   <body>
-    <p class="ops-banner">Open data // Public transit // Oahu, HI</p>
-    <p class="edge-readout edge-readout--left" aria-hidden="true">Lat 21.3069 N · Lon 157.8583 W · <span>Grid 04Q</span></p>
-    <p class="edge-readout edge-readout--right" aria-hidden="true">Sys.transit · <span>3,831 stops indexed</span> · Net link OK</p>
     <header class="hero">
-      <svg class="hero__reticle" aria-hidden="true" viewBox="0 0 200 200" fill="none" stroke="currentColor">
-        <circle cx="100" cy="100" r="97" stroke-width="0.6" opacity="0.35"/>
-        <g class="reticle-spin">
-          <circle cx="100" cy="100" r="89" stroke-width="1" stroke-dasharray="1.5 5" opacity="0.8"/>
-          <circle cx="100" cy="100" r="80" stroke-width="2.5" stroke-dasharray="70 55.66"/>
-        </g>
-        <g class="reticle-spin reticle-spin--rev">
-          <circle cx="100" cy="100" r="64" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.7"/>
-          <path d="M100 30V40M100 160V170M30 100H40M160 100H170" stroke-width="1.5"/>
-          <path d="M150 50L144 56M50 150L56 144" stroke-width="1" opacity="0.6"/>
-        </g>
-        <path d="M100 6V54M100 146V194M6 100H54M146 100H194" stroke-width="0.6" opacity="0.55"/>
-        <g class="reticle-lock">
-          <path d="M80 88V80H88M112 80H120V88M120 112V120H112M88 120H80V112" stroke="currentColor" stroke-width="1.6"/>
-        </g>
-        <circle cx="100" cy="100" r="2" fill="currentColor" stroke="none"/>
-      </svg>
-      <div class="hero__toolbar">
-        <p class="hero__status" aria-hidden="true">Net link established · Oahu transit grid</p>
-        <button type="button" id="themeToggle" class="theme-toggle" aria-pressed="false">
-          <span class="theme-toggle__icon" data-theme-icon aria-hidden="true">🌙</span>
-          <span class="theme-toggle__label" data-theme-label>Switch to dark mode</span>
-        </button>
-      </div>
       <div class="hero__content">
-        <p class="hero__eyebrow">Find A Bus · Honolulu</p>
-        <p class="hero__label-jp" aria-hidden="true">交通網</p>
-        <h1>
-          <svg class="hero__bus-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-            <rect x="4" y="12" width="56" height="30" rx="6" fill="currentColor" stroke="var(--color-border)" stroke-width="3" stroke-linejoin="round"/>
-            <rect x="10" y="18" width="10" height="9" rx="2" fill="var(--color-surface)"/>
-            <rect x="24" y="18" width="10" height="9" rx="2" fill="var(--color-surface)"/>
-            <rect x="38" y="18" width="10" height="9" rx="2" fill="var(--color-surface)"/>
-            <rect x="51" y="17" width="6" height="13" rx="2" fill="var(--color-surface)" opacity="0.9"/>
-            <rect x="6" y="38" width="52" height="4" rx="2" fill="var(--color-border)"/>
-            <circle cx="18" cy="46" r="7" fill="var(--color-border)"/>
-            <circle cx="18" cy="46" r="3" fill="var(--color-text-muted)"/>
-            <circle cx="46" cy="46" r="7" fill="var(--color-border)"/>
-            <circle cx="46" cy="46" r="3" fill="var(--color-text-muted)"/>
-          </svg>
-          <span class="hero__title">TheBus Route & Vehicle Explorer</span>
-        </h1>
-        <p>
-          Plan the next move across Oahu: find a route, check a stop, track a vehicle, or explore nearby stops using
-          <a href="https://api.thebus.org" target="_blank" rel="noopener">TheBus API</a>.
-        </p>
+        <div class="hero__toolbar">
+          <h1>
+            <svg class="hero__bus-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+              <rect x="4" y="12" width="56" height="30" rx="6" fill="currentColor"/>
+              <rect x="10" y="18" width="10" height="9" rx="2" fill="var(--color-surface)"/>
+              <rect x="24" y="18" width="10" height="9" rx="2" fill="var(--color-surface)"/>
+              <rect x="38" y="18" width="10" height="9" rx="2" fill="var(--color-surface)"/>
+              <rect x="51" y="17" width="6" height="13" rx="2" fill="var(--color-surface)"/>
+              <circle cx="18" cy="46" r="7" fill="currentColor" stroke="var(--color-surface)" stroke-width="2"/>
+              <circle cx="46" cy="46" r="7" fill="currentColor" stroke="var(--color-surface)" stroke-width="2"/>
+            </svg>
+            <span class="hero__title">Find A Bus</span>
+          </h1>
+          <button type="button" id="themeToggle" class="theme-toggle" aria-pressed="false">
+            <span class="theme-toggle__label" data-theme-label>Switch to dark mode</span>
+          </button>
+        </div>
+        <p>Look up TheBus routes, stop arrivals, and vehicles on Oahu.</p>
         <nav class="task-nav" aria-label="Primary app areas">
           <a href="#routes-title">Routes</a>
           <a href="#arrivals-title">Arrivals</a>
@@ -100,31 +70,29 @@
 
     <main>
       <div id="demoBanner" class="demo-banner" role="status" hidden>
-        <span class="demo-banner__dot" aria-hidden="true"></span>
         <p class="demo-banner__text">
-          <strong>Demo mode is on.</strong> Every result below is built-in sample data — nothing is fetched from TheBus and no API key is used.
+          <strong>Demo mode is on.</strong> Arrivals, vehicles, and the destination search use sample data, not real buses.
         </p>
         <button type="button" id="exitDemoBtn" class="btn btn-secondary">Exit demo</button>
       </div>
 
       <section class="panel setup-panel" aria-labelledby="setup-title">
         <div class="panel__header">
-          <div class="section-kicker">Step 1</div>
           <h2 id="setup-title">Connect TheBus API</h2>
-          <p>Add your key once, then use any lookup below without leaving the page.</p>
+          <p>Lookups need a free key for <a href="https://api.thebus.org" target="_blank" rel="noopener">TheBus API</a>.</p>
         </div>
         <div class="api-key-container">
           <div class="demo-invite" id="demoInvite">
             <div class="demo-invite__text">
-              <strong>No API key yet?</strong>
-              <span>Take a full tour with realistic sample data — no key, sign-up, or network needed.</span>
+              <strong>No API key?</strong>
+              <span>Try the lookups with sample data.</span>
             </div>
-            <button type="button" id="enterDemoBtn" class="btn">▶ Try the demo</button>
+            <button type="button" id="enterDemoBtn" class="btn">Try the demo</button>
           </div>
 
           <div class="security-notice" role="alert">
-            <strong>Security Notice:</strong> Your API key is stored in your browser. By default, it's cleared when you close the tab.
-            Never use production or paid API keys with this tool.
+            <strong>Security Notice:</strong> Your API key is stored in your browser.
+            Don't enter a paid or production key here.
             <a href="https://www.honolulutransit.org/" target="_blank" rel="noopener">Get a free developer key</a>.
           </div>
 
@@ -164,8 +132,8 @@
               />
             </label>
             <small id="proxy-help" class="help-text">
-              Routes and arrivals connect directly to TheBus. Vehicle lookup requires a proxy you trust, because TheBus serves vehicle data without CORS headers. Deploy the bundled <code>fab-proxy</code> worker (proxy/README.md) and enter its URL here. Include {url} (encoded) or {url_raw}. Example:
-              https://fab-proxy.your-account.workers.dev/?url={url}
+              Only vehicle lookup needs this. Deploy the bundled <code>fab-proxy</code> worker (proxy/README.md) and enter its URL.
+              Include {url} (encoded) or {url_raw}.
             </small>
           </details>
         </div>
@@ -175,9 +143,7 @@
         <div class="lookup-stack">
           <section class="panel lookup-panel lookup-panel--primary" aria-labelledby="routes-title">
             <div class="panel__header">
-              <div class="section-kicker">Plan</div>
               <h2 id="routes-title">Find Routes</h2>
-              <p>Start with a route number, then use the map and variants to understand the path.</p>
             </div>
             <form id="routeForm" class="form-grid">
               <label class="input-group" for="routeNumber">
@@ -191,6 +157,7 @@
               <button type="submit" class="btn">Search Routes</button>
               <button type="button" id="saveRouteFavorite" class="btn btn-secondary">Save Route</button>
             </form>
+            <p class="help-text route-help">If a headsign search finds nothing, search by route number alone.</p>
             <div id="routeVariantSelector" class="variant-panel" style="display: none;">
               <label class="input-group" for="variantSelect">
                 <span>Route Variant</span>
@@ -214,9 +181,7 @@
 
           <section class="panel lookup-panel" aria-labelledby="arrivals-title">
             <div class="panel__header">
-              <div class="section-kicker">Depart</div>
               <h2 id="arrivals-title">Check Stop Arrivals</h2>
-              <p>Already at a stop? Enter the stop number to see upcoming arrivals.</p>
             </div>
             <form id="arrivalsForm" class="form-grid">
               <label class="input-group" for="stopNumber">
@@ -232,9 +197,7 @@
 
           <section class="panel lookup-panel" aria-labelledby="toward-title">
             <div class="panel__header">
-              <div class="section-kicker">Destination</div>
               <h2 id="toward-title">Find Stops Near Destination</h2>
-              <p>Search where you want to go and see nearby stops with upcoming arrivals.</p>
             </div>
             <form id="towardDestinationForm" class="form-grid">
               <label class="input-group" for="destinationSearch">
@@ -256,9 +219,7 @@
 
           <section class="panel lookup-panel" aria-labelledby="vehicle-title">
             <div class="panel__header">
-              <div class="section-kicker">Track</div>
               <h2 id="vehicle-title">Track a Vehicle</h2>
-              <p>Enter a bus number to inspect location, route, and schedule adherence.</p>
             </div>
             <form id="vehicleForm" class="form-grid">
               <label class="input-group" for="vehicleNumber">
@@ -277,18 +238,15 @@
         <aside class="side-rail" aria-label="Shortcuts and exploration">
           <section class="panel saved-panel" aria-labelledby="saved-commute-title">
             <div class="panel__header">
-              <div class="section-kicker">Shortcuts</div>
               <h2 id="saved-commute-title">Saved Commute</h2>
-              <p>Save frequent stops and route searches for one-click reuse.</p>
             </div>
             <div id="savedCommuteResults" class="results" role="status" aria-live="polite"></div>
           </section>
 
           <section class="panel map-panel" aria-labelledby="stops-map-title">
             <div class="panel__header">
-              <div class="section-kicker">Explore</div>
               <h2 id="stops-map-title">All Bus Stops</h2>
-              <p>Browse all 3,831 TheBus stops across Oahu. Click any stop to see upcoming arrivals.</p>
+              <p>3,831 TheBus stops. Select one to see its arrivals.</p>
             </div>
             <div class="map-controls">
               <button type="button" id="toggleStopsBtn" class="btn">Show All Stops on Map</button>
@@ -298,15 +256,6 @@
               <div id="stopsMapCanvas" class="map-canvas" style="height: 500px;"></div>
             </div>
             <div id="stopsMessage" class="info-message" style="display: none;"></div>
-          </section>
-
-          <section class="panel panel--info">
-            <h2>Usage Tips</h2>
-            <ul>
-              <li>Create a free API key at <a href="https://www.honolulutransit.org/" target="_blank" rel="noopener">TheBus developer site</a>.</li>
-              <li>The <code>headsign</code> filter on routes is currently limited, so try searching with only the route number first.</li>
-              <li>Use saved commute shortcuts for stops and routes you check often.</li>
-            </ul>
           </section>
         </aside>
       </div>
@@ -320,7 +269,6 @@
         </div>
         <dl class="route-card__meta">
           <div><dt>First Stop</dt><dd data-field="firstStop"></dd></div>
-          <div><dt>Shape ID</dt><dd data-field="shapeID"></dd></div>
         </dl>
       </article>
     </div>
@@ -358,11 +306,11 @@
         <dl class="arrival-card__meta">
           <div><dt>Vehicle</dt><dd data-field="vehicle"></dd></div>
           <div><dt>Direction</dt><dd data-field="direction"></dd></div>
-          <div><dt>Status</dt><dd data-field="canceled"></dd></div>
+          <div class="arrival-card__alert"><dt>Status</dt><dd data-field="canceled"></dd></div>
         </dl>
       </article>
     </div>
 
-    <script src="app.js?v=dive-2" type="module"></script>
+    <script src="app.js?v=dive-3" type="module"></script>
   </body>
 </html>

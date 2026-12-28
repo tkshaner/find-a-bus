@@ -66,15 +66,12 @@ test.describe('Vehicle Tracking', () => {
     }
   });
 
-  test('should display vehicle section header and description', async ({ page }) => {
+  test('should display vehicle section header', async ({ page }) => {
     const section = page.locator('section').filter({ has: page.locator('#vehicle-title') });
     await expect(section).toBeVisible();
 
     const title = page.locator('#vehicle-title');
     await expect(title).toContainText('Track a Vehicle');
-
-    const description = section.locator('p');
-    await expect(description).toContainText('bus number');
   });
 
   test('should have placeholder text for vehicle number', async ({ page }) => {

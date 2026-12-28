@@ -12,7 +12,7 @@ An interactive single-page site for exploring Honolulu's TheBus routes, vehicles
 
 ### 2. (Optional) Try the demo first
 
-- Don't have a key yet? Click **▶ Try the demo** in the "Connect TheBus API" panel.
+- Don't have a key yet? Click **Try the demo** in the "Connect TheBus API" panel.
 - Demo mode fills every lookup with realistic sample data — Routes, Arrivals,
   Vehicles, and Find Stops Near Destination all work end-to-end with **no API
   key and no network calls to TheBus**. Route maps, stop tables, and timetables
@@ -110,7 +110,7 @@ Because this is a client-side only application hosted on GitHub Pages:
 
 ✅ **DO:**
 - Use free, rate-limited developer API keys only
-- Clear your API key when using shared computers (click the ✕ button)
+- Clear your API key when using shared computers (click **Clear**)
 - Use sessionStorage mode (default) for better security
 - Regularly rotate your API keys
 

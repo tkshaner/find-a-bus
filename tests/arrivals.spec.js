@@ -58,15 +58,12 @@ test.describe('Stop Arrivals', () => {
     }
   });
 
-  test('should display arrivals section header and description', async ({ page }) => {
+  test('should display arrivals section header', async ({ page }) => {
     const section = page.locator('section').filter({ has: page.locator('#arrivals-title') });
     await expect(section).toBeVisible();
 
     const title = page.locator('#arrivals-title');
     await expect(title).toContainText('Check Stop Arrivals');
-
-    const description = section.locator('p');
-    await expect(description).toContainText('upcoming arrivals');
   });
 
   test('should have placeholder text for stop number', async ({ page }) => {

@@ -15,10 +15,10 @@ test.describe('Page Structure and Layout', () => {
     await expect(hero).toBeVisible();
 
     const h1 = hero.locator('h1');
-    await expect(h1).toContainText('TheBus Route & Vehicle Explorer');
+    await expect(h1).toHaveText('Find A Bus');
   });
 
-  test('should have link to TheBus API in hero', async ({ page }) => {
+  test('should have link to TheBus API', async ({ page }) => {
     const apiLink = page.locator('a[href="https://api.thebus.org"]');
     await expect(apiLink).toBeVisible();
     await expect(apiLink).toHaveAttribute('target', '_blank');
@@ -50,12 +50,12 @@ test.describe('Page Structure and Layout', () => {
   });
 
   test('should load custom styles.css', async ({ page }) => {
-    const customCSS = page.locator('link[href="styles.css"]');
+    const customCSS = page.locator('link[href^="styles.css"]');
     await expect(customCSS).toBeAttached();
   });
 
   test('should load app.js as module', async ({ page }) => {
-    const appJS = page.locator('script[src="app.js"]');
+    const appJS = page.locator('script[src^="app.js"]');
     await expect(appJS).toBeAttached();
     await expect(appJS).toHaveAttribute('type', 'module');
   });
@@ -99,15 +99,7 @@ test.describe('Page Structure and Layout', () => {
     await expect(page.locator('#saveStopFavorite')).toBeVisible();
   });
 
-  test('should have usage tips section', async ({ page }) => {
-    const usageTips = page.locator('section.panel--info');
-    await expect(usageTips).toBeVisible();
-
-    const heading = usageTips.locator('h2');
-    await expect(heading).toContainText('Usage Tips');
-  });
-
-  test('should have link to get API key in usage tips', async ({ page }) => {
+  test('should have link to get API key', async ({ page }) => {
     const apiKeyLink = page.locator('a[href="https://www.honolulutransit.org/"]');
     expect(await apiKeyLink.count()).toBeGreaterThan(0);
   });

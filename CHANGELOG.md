@@ -14,18 +14,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     alerts over a tactical plotting grid with crosshair markers
   - Light mode ("Field"): khaki field-manual paper with olive ink and
     amber-brown alerts
-  - A full-width "Open data // Public transit" banner strip, static
-    coordinate readouts in the page gutters on wide screens, and a header with
-    a rotating targeting reticle, a vertical kanji "transit network" label,
-    a blinking cursor, and a measurement ruler edge
-  - Panels open with a terminal title bar (`NODE.xx // LINK OK`) and corner
-    brackets; buttons read as bracketed `[ COMMANDS ]`; empty states show a
-    prompt and cursor; route numbers are hexagonal tags
+  - Panels have corner brackets over the plotting grid; the route search panel
+    also has a full border as the main workspace; route numbers are hexagonal
+    tags
   - Oxanium for the title, IBM Plex Mono for headings, labels, and readouts,
     and Exo 2 for body text
   - Map tiles are recolored green, with hexagonal clusters, diamond stop
     markers, and a crosshair lock-on bus marker
-  - Reticle, cursor, and blink animations stop under `prefers-reduced-motion`
+- **Removed decoration that carried no information**, keeping the tactical theme
+  - Dropped the banner strip, gutter readouts, "net link" status, `NODE.xx //
+    LINK OK` title bars, section eyebrows, numbered nav, reticle, kanji label,
+    scanlines, glows, and every animation except the loading spinner
+  - Results are ruled rows instead of boxes inside panels
+  - Arrivals show a status only when a trip is canceled or restored; route
+    results no longer show the internal shape ID
+  - Shortened copy that repeated a heading or button, and folded the one unique
+    usage tip into the route search panel
+  - Replaced emoji in the theme toggle and bus marker with text and an SVG icon
 
 ### Added
 - **Demo Mode**: Explore the entire app with realistic sample data — no TheBus
